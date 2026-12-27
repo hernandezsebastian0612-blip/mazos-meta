@@ -114,7 +114,10 @@ def calcular(partidas, elixir):
 
 def main():
     clave = (os.environ.get("CR_KEY") or getpass.getpass("Pega tu clave (no se verá) y presiona Enter: ")).strip()
-    elixir = {c["name"]: c.get("elixirCost", 4) for c in pedir(clave, "/cards")["items"]}
+    catalogo = pedir(clave, "/cards")
+    with open("cartas.json", "w", encoding="utf-8") as f:
+        json.dump(catalogo, f, ensure_ascii=False)
+    elixir = {c["name"]: c.get("elixirCost", 4) for c in catalogo["items"]}
     jugadores = buscar_jugadores(clave)
 
     try:
